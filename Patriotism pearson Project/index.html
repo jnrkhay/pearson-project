@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Patriotism</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">Nkabom Ghana</div>
+        <nav class="site-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="ethnic-groups.html">Ethnic Groups</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+    </header>
+    <section class="hero-page">
+        <div class="hero-slideshow">
+            <div class="slide active">
+                <img src="/images/WhatsApp Image 2026-04-08 at 11.29.19 AM.jpeg" alt="Festival parade" />
+            </div>
+            <div class="slide">
+                <img src="/images/WhatsApp Image 2026-04-08 at 11.29.19 AM.jpeg" alt="Traditional dancers" />
+            </div>
+            <div class="slide">
+                <img src="/images/dance in ghana.jpg" alt="Harvest celebration" />
+            </div>
+            <div class="slide-overlay">
+                <div class="hero-copy">
+                    <p class="eyebrow">Nkabom Ghana</p>
+                    <h1>Rooted in Culture<br />Rising as One</h1>
+                    <p>Discover our people, festivals, and the spirit of patriotism shown in every region.</p>
+                    <div class="hero-buttons">
+                        <a href="about.html" class="button yellow-button">Eplore our cultures</a>
+                        <a href="gallery.html" class="button green-button">Gallery</a>
+                    </div>
+                    <div class="slide-controls">
+                        <button class="slide-dot active"></button>
+                        <button class="slide-dot"></button>
+                        <button class="slide-dot"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <main class="page-main">
+        <section class="info-row">
+            
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Responsive multi-page website using Ghana flag colors.</p>
+    </footer>
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const buttons = document.querySelectorAll('.slide-dot');
+        let index = 0;
+
+        function showSlide(i) {
+            slides.forEach((slide, slideIndex) => {
+                slide.classList.toggle('active', slideIndex === i);
+            });
+            buttons.forEach((button, buttonIndex) => {
+                button.classList.toggle('active', buttonIndex === i);
+            });
+            index = i;
+        }
+
+        buttons.forEach((button, buttonIndex) => {
+            button.addEventListener('click', () => showSlide(buttonIndex));
+        });
+
+        setInterval(() => {
+            showSlide((index + 1) % slides.length);
+        }, 5000);
+    </script>
+</body>
+</html>
